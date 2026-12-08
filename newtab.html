@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <main class="stage">
+    <nav id="grid" class="grid" aria-label="Favorite sites"></nav>
+    <p id="empty-hint" class="empty-hint" hidden>
+      No favorite sites yet. Click the <strong>+</strong> tile to add sites or edit <code>sites.js</code>.
+    </p>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <h2 id="modal-title">Favorite Sites</h2>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </header>
+
+      <form id="add-site-form" class="add-form">
+        <input id="site-title" type="text" placeholder="Name (e.g. GitLab)" required maxlength="40" />
+        <input id="site-url" type="text" placeholder="URL (e.g. gitlab.com)" required />
+        <input id="site-color" type="color" value="#a78bfa" title="Optional glow color" />
+        <label class="auto-color-toggle" title="Auto-detect glow from icon">
+          <input id="auto-color" type="checkbox" checked />
+          <span>Auto</span>
+        </label>
+        <button id="submit-site-btn" type="submit" class="primary-btn">Add</button>
+        <button id="cancel-edit-btn" type="button" class="ghost-btn" hidden>Cancel</button>
+      </form>
+
+      <ul id="site-list" class="site-list"></ul>
+
+      <footer class="modal-footer">
+        <button id="import-topsites-btn" type="button" class="ghost-btn">Import Browser Top Sites</button>
+        <button id="reset-btn" type="button" class="ghost-btn">Reset to Default</button>
+      </footer>
+    </section>
+  </div>
+
+  <script type="module" src="newtab.js"></script>
+</body>
+</html>
