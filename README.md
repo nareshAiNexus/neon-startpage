@@ -1,46 +1,84 @@
+<div align="center">
+
+<img src="icons/icon128.png" alt="Neon Startpage Icon" width="88" height="88" />
+
 # Neon Startpage
 
-A minimal, dark-themed **Manifest V3** New Tab browser extension for **Brave** and **Chrome** that turns your favorite sites into clean tiles with icon-matched neon hover glows.
+**A minimal, dark-themed New Tab extension for Brave and Chrome featuring icon-matched neon hover glows.**
+
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white)](manifest.json)
+[![Browser](https://img.shields.io/badge/Brave_%26_Chrome-Compatible-fb542b?style=for-the-badge&logo=brave&logoColor=white)](#-installation)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-10b981?style=for-the-badge)](#-project-structure)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-3b82f6?style=for-the-badge)](LICENSE)
+
+<br />
+
+<img src="assets/preview-grid.png" alt="Neon Startpage New Tab Preview" width="100%" />
+
+</div>
 
 ---
 
-## Features
+## ✨ Features
 
-- **Icon-Matched Neon Glow** — Automatically extracts the dominant vibrant color from each site's favicon via `<canvas>` (with optional manual color overrides).
-- **Centered 8-Per-Row Layout** — Displays up to 8 tiles per row; additional rows stay centered and expand symmetrically outward from the center.
-- **Same-Tab Navigation** — Clicking any tile opens the site directly in the current tab.
-- **Add, Edit & Delete Sites** — Click the **`+`** tile at the end of the grid to add sites, edit a site's name, URL, or glow color, or remove entries.
-- **Drag-to-Reorder** — Reorder tiles directly by dragging them on the startpage grid or inside the management modal list.
-- **Browser Top Sites Import** — Automatically loads your browser's Top Sites on first launch (when `sites.js` is empty) and lets you import them anytime.
-- **Zero Dependencies** — Pure HTML, CSS, and vanilla ES modules with no build step or external runtime dependencies.
+| | Feature | Description |
+| :---: | :--- | :--- |
+| 🎨 | **Icon-Matched Neon Glow** | Automatically extracts the dominant vibrant color from each site's favicon via `<canvas>` (with optional manual hex color overrides). |
+| 📐 | **Centered 8-Per-Row Grid** | Displays up to **8 tiles per row**; overflow rows remain centered and expand symmetrically outward from the center. |
+| ⚡ | **Same-Tab Navigation** | Clicking any tile opens the site directly in the current tab with zero clutter. |
+| ✏️ | **Add, Edit & Delete** | Click the **`+`** tile in the grid to add sites, edit a site's name, URL, or glow color, or remove entries. |
+| 🔀 | **Drag-to-Reorder** | Drag and drop tiles directly on the startpage grid or reorder rows via the grip handle inside the modal. |
+| 🌐 | **Top Sites Import** | Automatically populates from your browser's Top Sites on first launch when `sites.js` is empty. |
+| 🪶 | **Zero Dependencies** | Pure HTML, CSS, and vanilla ES modules — no frameworks, no bundlers, and no external network requests. |
 
 ---
 
-## Installation (Brave & Chrome)
+## 🖼️ Showcase
 
-1. **Clone or download** this repository:
+<table>
+  <tr>
+    <td width="55%" align="center">
+      <img src="assets/preview-hover.png" alt="Neon Hover Glow Effect" />
+      <br />
+      <sub><strong>Dynamic Neon Glow</strong> — Hovered tiles emit a matching border, inner aura, and icon drop-shadow.</sub>
+    </td>
+    <td width="45%" align="center">
+      <img src="assets/preview-modal.png" alt="Favorite Sites Manager Modal" />
+      <br />
+      <sub><strong>Site Manager</strong> — Add, edit, drag-reorder, import Top Sites, or pick custom glow colors.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🚀 Installation
+
+### Brave & Chrome (Unpacked Extension)
+
+1. **Clone** this repository:
    ```bash
    git clone https://github.com/nareshAiNexus/neon-startpage.git
    ```
 2. Open your browser's extensions page:
    - **Brave:** `brave://extensions`
    - **Chrome:** `chrome://extensions`
-3. Enable **Developer mode** using the toggle in the top-right corner.
-4. Click **Load unpacked** and select the cloned `neon-startpage` folder.
-5. *(Recommended)* In your browser's **On startup** settings, select **Open the New Tab page** so Neon Startpage opens automatically when you launch the browser.
+3. Enable **Developer mode** (toggle in the top-right corner).
+4. Click **Load unpacked** and select the `neon-startpage` folder.
+5. *(Recommended)* In your browser's **On startup** settings, select **Open the New Tab page** so Neon Startpage greets you every time you launch the browser.
 
 ---
 
-## Usage
+## 🛠️ Usage & Customization
 
-- **Add a site:** Click the **`+`** tile in the grid, enter a name and URL, keep **Auto** checked (or pick a custom glow color), and click **Add**.
-- **Edit a site:** Click **`+`** to open the list, click the **pencil** icon on any row, update the name, URL, or glow color, and click **Save**.
-- **Reorder sites:** Drag and drop any site tile directly on the New Tab grid, or drag rows using the grip handle inside the modal.
-- **Reset to defaults:** Open the modal via **`+`** and click **Reset to Default** to clear saved storage and reload from `sites.js` (or browser Top Sites if `sites.js` is empty).
+- **➕ Add a site:** Click the **`+`** tile at the end of the grid, enter a name and URL, leave **Auto** checked (or choose a custom glow color), and click **Add**.
+- **✏️ Edit a site:** Click **`+`** to open the manager, click the **pencil** icon on any row, edit the name, URL, or color, and click **Save**.
+- **🔀 Reorder sites:** Drag any tile directly on the startpage grid, or drag rows using the `⋮⋮` handle inside the modal.
+- **🔄 Reset to defaults:** Click **Reset to Default** in the modal to clear `chrome.storage.local` and reload from [`sites.js`](sites.js) (or browser Top Sites if `sites.js` is empty).
 
-### Manual Configuration in Code (`sites.js`)
+### Manual Configuration (`sites.js`)
 
-You can also hardcode default sites and custom glow colors in [`sites.js`](sites.js):
+You can also define default sites and custom glow colors directly in [`sites.js`](sites.js):
 
 ```js
 export const SITES = [
@@ -50,39 +88,43 @@ export const SITES = [
 ];
 ```
 
-> **Note:** Changes saved through the in-browser modal are stored in `chrome.storage.local` and take precedence over `sites.js`. Click **Reset to Default** in the modal if you want edits in `sites.js` to take effect again.
+> **Note:** Edits saved via the in-browser modal are stored in `chrome.storage.local` and override `sites.js`. Click **Reset to Default** in the modal if you want changes in `sites.js` to take effect again.
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 neon-startpage/
+├── assets/
+│   ├── preview-grid.png      # Full startpage screenshot
+│   ├── preview-hover.png     # Neon hover glow closeup
+│   └── preview-modal.png     # Site manager modal preview
 ├── icons/
 │   ├── icon16.png
 │   ├── icon48.png
 │   └── icon128.png
-├── LICENSE
-├── manifest.json
-├── newtab.css
-├── newtab.html
-├── newtab.js
+├── LICENSE                   # GNU General Public License v3.0
+├── manifest.json             # Manifest V3 configuration
+├── newtab.css                # Dark theme, 8-column centered flex grid & neon glow styles
+├── newtab.html               # New Tab markup & site manager modal
+├── newtab.js                 # Favicon color extraction, edit mode, drag-reorder & storage
 ├── README.md
-└── sites.js
+└── sites.js                  # Optional static site list & color overrides
 ```
 
 ---
 
-## Permissions
+## 🔐 Permissions
 
-| Permission | Purpose |
-| --- | --- |
-| `topSites` | Loads your browser's Top Sites when no custom list is configured. |
-| `favicon` | Fetches crisp local site icons via Chromium's `/_favicon/` endpoint. |
-| `storage` | Saves your custom sites, edits, and drag-and-drop order locally (`chrome.storage.local`). |
+| Permission | Reason |
+| :--- | :--- |
+| `topSites` | Reads browser Top Sites automatically on first launch or on demand. |
+| `favicon` | Loads crisp local site icons via Chromium's `/_favicon/` endpoint. |
+| `storage` | Persists your sites, edits, and drag-and-drop order locally (`chrome.storage.local`). |
 
 ---
 
-## License
+## 📄 License
 
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see the [LICENSE](LICENSE) file for details.
+Distributed under the **GNU General Public License v3.0 (GPL-3.0)**. See [`LICENSE`](LICENSE) for the full license text.
